@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab Record PDF Generator</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #0891b2);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 16px;
+        }
+
+        .experiment {
+            background: rgba(255,255,255,0.10);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .experiment-title {
+            margin-bottom: 20px;
+        }
+
+        .experiment-title span {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-box {
+            background: rgba(0,0,0,0.20);
+            border: 2px dashed rgba(255,255,255,0.3);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .upload-box h3 {
+            margin-top: 0;
+        }
+
+        .icon {
+            font-size: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            resize: vertical;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #64748b;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.2);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #06b6d4;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn,
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .add-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 700px) {
+
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>📘 Lab Record PDF Generator</h1>
+
+        <p>
+            Paste your Program and Upload your Output
+            to create a Lab Record PDF.
+        </p>
+
+    </div>
+
+
+    <form
+        action="/generate"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <div id="experiments">
+
+            <!-- EXPERIMENT 1 -->
+
+            <div class="experiment">
+
+                <div class="experiment-title">
+                    <span>Experiment 1</span>
+                </div>
+
+
+                <label>
+                    Experiment Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Write a Python program to find factorial"
+                    required
+                >
+
+
+                <div class="upload-grid">
+
+
+                    <!-- PROGRAM -->
+
+                    <div class="upload-box">
+
+                        <div class="icon">💻</div>
+
+                        <h3>Program</h3>
+
+                        <p>
+                            Copy and paste your program here
+                        </p>
+
+                        <textarea
+                            name="program"
+                            placeholder="Paste your program code here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- OUTPUT -->
+
+                    <div class="upload-box">
+
+                        <div class="icon">🖥️</div>
+
+                        <h3>Output</h3>
+
+                        <p>
+                            Upload your output screenshot
+                        </p>
+
+                        <input
+                            type="file"
+                            name="output"
+                            accept=".png,.jpg,.jpeg"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD EXPERIMENT -->
+
+        <button
+            type="button"
+            class="add-btn"
+            onclick="addExperiment()"
+        >
+            + Add Experiment
+        </button>
+
+
+        <!-- GENERATE PDF -->
+
+        <button
+            type="submit"
+            class="generate-btn"
+        >
+            🚀 Generate Lab Record PDF
+        </button>
+
+
+    </form>
+
+</div>
+
+
+<script>
+
+let experimentNumber = 1;
+
+
+function addExperiment() {
+
+    experimentNumber++;
+
+
+    const container =
+        document.getElementById("experiments");
+
+
+    const div =
+        document.createElement("div");
+
+
+    div.className = "experiment";
+
+
+    div.innerHTML = `
+
+        <div class="experiment-title">
+
+            <span>
+                Experiment ${experimentNumber}
+            </span>
+
+        </div>
+
+
+        <label>
+            Experiment Title
+        </label>
+
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter experiment title"
+            required
+        >
+
+
+        <div class="upload-grid">
+
+
+            <!-- PROGRAM -->
+
+            <div class="upload-box">
+
+                <div class="icon">
+                    💻
+                </div>
+
+                <h3>
+                    Program
+                </h3>
+
+                <p>
+                    Copy and paste your program here
+                </p>
+
+                <textarea
+                    name="program"
+                    placeholder="Paste your program code here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- OUTPUT -->
+
+            <div class="upload-box">
+
+                <div class="icon">
+                    🖥️
+                </div>
+
+                <h3>
+                    Output
+                </h3>
+
+                <p>
+                    Upload your output screenshot
+                </p>
+
+                <input
+                    type="file"
+                    name="output"
+                    accept=".png,.jpg,.jpeg"
+                    required
+                >
+
+            </div>
+
+
+        </div>
+
+    `;
+
+
+    container.appendChild(div);
+
+}
+
+</script>
+
+
+</body>
+
+</html>

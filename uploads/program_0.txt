@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+nav{
+    background:#007bff;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+nav h2{
+    font-size:24px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:white;
+}
+
+.hero h1{
+    font-size:40px;
+    color:#333;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#666;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:12px 25px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:40px;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:40px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <h2>My Website</h2>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to My Website</h1>
+    <p>Create your future with HTML, CSS and JavaScript.</p>
+
+    <button onclick="welcome()">Get Started</button>
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h3>HTML</h3>
+<p>Build the structure of your website.</p>
+</div>
+
+<div class="card">
+<h3>CSS</h3>
+<p>Design your website beautifully.</p>
+</div>
+
+<div class="card">
+<h3>JavaScript</h3>
+<p>Add interactivity to your website.</p>
+</div>
+
+</section>
+
+<footer>
+    © 2026 My Website | All Rights Reserved
+</footer>
+
+<script>
+function welcome(){
+    alert("Welcome to My Website!");
+}
+</script>
+
+</body>
+</html>
